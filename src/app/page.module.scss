@@ -1,0 +1,459 @@
+.container {
+  /* Full-bleed layout spanning the viewport width */
+  width: 95vw;
+  max-width: 95vw;
+  margin: 0 auto;
+  padding: 8px 0;
+  /* Keep everything within one viewport */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 16px;
+  margin-bottom: 8px;
+
+  .leftGroup {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logoText {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: #d32f2f;
+  }
+
+  .nav {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+
+    a {
+      color: #222;
+      font-size: 16px;
+      font-weight: 500;
+      transition: color 0.3s;
+
+      &:hover {
+        color: #d32f2f;
+      }
+    }
+  }
+
+  .authButtons {
+    display: flex;
+    gap: 12px;
+    /* Shift buttons slightly left */
+    transform: translateX(-100px);
+  }
+
+  .signUpBtn,
+  .logInBtn {
+    padding: 12px 26px;
+    border-radius: 26px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+
+  .signUpBtn {
+    background: #000;
+    color: #fff;
+
+    &:hover {
+      background: #333;
+    }
+  }
+
+  .logInBtn {
+    background: transparent;
+    color: #000;
+    border: 1px solid #000;
+
+    &:hover {
+      background: #000;
+      color: #fff;
+    }
+  }
+}
+
+.main {
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 48px);
+  justify-content: space-between;
+  margin-top: 150px;
+}
+
+.hero {
+  max-width: min(780px, 58vw);
+  margin-left: 0;
+
+  .subtitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 12px;
+  }
+
+  .icon {
+    font-size: 20px;
+  }
+
+  .title {
+    font-size: clamp(40px, 7.2vw, 72px);
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .brand {
+    color: #d32f2f;
+  }
+
+  .description {
+    font-size: clamp(16px, 2.2vw, 22px);
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .primaryBtn,
+  .secondaryBtn,
+  .tertiaryBtn {
+    padding: 14px 24px;
+    border-radius: 26px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+
+  .primaryBtn {
+    background: #000;
+    color: #fff;
+
+    &:hover {
+      background: #333;
+      transform: translateY(-2px);
+    }
+  }
+
+  .secondaryBtn {
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+
+    &:hover {
+      background: #f5f5f5;
+      transform: translateY(-2px);
+    }
+  }
+
+  .tertiaryBtn {
+    background: #fff;
+    color: #d32f2f;
+    border: 2px solid #ffcdd2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &:hover {
+      background: #ffebee;
+      transform: translateY(-2px);
+    }
+  }
+
+  .femIcon {
+    font-size: 18px;
+  }
+}
+
+.features {
+  position: relative;
+  margin-top: 8px;
+  margin-left: auto;
+  width: min(600px, 45vw);
+  height: min(600px, 45vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Nudge features to the right on wide screens */
+  transform: translateX(250px);
+  will-change: transform;
+
+  /* Central orbit container */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      rgba(255, 214, 220, 0.6),
+      rgba(255, 233, 206, 0.6),
+      rgba(217, 238, 252, 0.6),
+      rgba(255, 214, 220, 0.6)
+    );
+    mask: radial-gradient(circle, transparent 98%, black 99%);
+    -webkit-mask: radial-gradient(circle, transparent 98%, black 99%);
+    animation: rotateOrbit 20s linear infinite;
+  }
+
+  .feature {
+    position: absolute;
+    text-align: center;
+    top: 40%;
+    left: 50%;
+
+    .featureImage {
+      width: clamp(160px, 14vw, 200px);
+      height: clamp(160px, 14vw, 200px);
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    .placeholder {
+      font-size: clamp(56px, 6vw, 72px);
+    }
+
+    p {
+      position: absolute;
+      left: 50%;
+      top: 110%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 10px 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      font-size: clamp(12px, 1.1vw, 15px);
+      color: #333;
+      line-height: 1.5;
+      backdrop-filter: saturate(1.1) blur(2px);
+      white-space: nowrap;
+      animation: counterRotate 20s linear infinite;
+    }
+  }
+
+  /* First circle - Top position (0 degrees) */
+  .feature:nth-child(1) {
+    animation: orbit1 20s linear infinite;
+    transform-origin: 0 0;
+
+    .featureImage {
+      border: 8px solid #ffd6dc;
+    }
+  }
+
+  /* Second circle - Bottom-left (120 degrees) */
+  .feature:nth-child(2) {
+    animation: orbit2 20s linear infinite;
+    transform-origin: 0 0;
+
+    .featureImage {
+      border: 8px solid #ffd6dc;
+    }
+  }
+
+  /* Third circle - Bottom-right (240 degrees) */
+  .feature:nth-child(3) {
+    animation: orbit3 20s linear infinite;
+    transform-origin: 0 0;
+
+    .featureImage {
+      border: 8px solid #ffd6dc;
+    }
+  }
+}
+
+/* Rotation animations for circular orbit */
+@keyframes orbit1 {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg) translateX(clamp(180px, 18vw, 230px)) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg) translateX(clamp(180px, 18vw, 230px)) rotate(-360deg);
+  }
+}
+
+@keyframes orbit2 {
+  from {
+    transform: translate(-50%, -50%) rotate(120deg) translateX(clamp(180px, 18vw, 230px)) rotate(-120deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(480deg) translateX(clamp(180px, 18vw, 230px)) rotate(-480deg);
+  }
+}
+
+@keyframes orbit3 {
+  from {
+    transform: translate(-50%, -50%) rotate(240deg) translateX(clamp(180px, 18vw, 230px)) rotate(-240deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(600deg) translateX(clamp(180px, 18vw, 230px)) rotate(-600deg);
+  }
+}
+
+@keyframes rotateOrbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes counterRotate {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(0deg);
+  }
+}
+
+.footer {
+  text-align: center;
+  padding: clamp(12px, 2vh, 20px) 0 12px;
+  margin-top: 0;
+
+  .trust {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 30px;
+
+    strong {
+      color: #000;
+    }
+  }
+
+  .partners {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .partnerLogo {
+    height: 22px;
+    opacity: 0.75;
+    filter: grayscale(100%);
+    transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+  }
+
+  .partnerLogo:hover {
+    opacity: 1;
+    filter: none;
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 12px;
+
+    .nav {
+      flex-direction: column;
+      gap: 15px;
+      text-align: center;
+    }
+  }
+
+  .hero {
+    .title {
+      font-size: clamp(32px, 8vw, 44px);
+    }
+
+    .actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+
+      button {
+        flex: 1 1 auto;
+      }
+    }
+  }
+
+  .content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(18px, 3vh, 28px);
+  }
+
+  .features {
+    margin-left: 0;
+    width: 100%;
+    height: auto;
+    position: static;
+    transform: none;
+  }
+
+  .features .feature {
+    position: static;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .features .feature .featureImage {
+    width: 180px;
+    height: 180px;
+    border-width: 8px;
+  }
+
+  .features .feature p {
+    position: static;
+    transform: none;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+}
+
